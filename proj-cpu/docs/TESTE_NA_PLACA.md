@@ -1,5 +1,7 @@
 # Teste na placa: o que falta para fechar o projeto
 
+> **Resultado (informado pela dupla, 07/12/2026):** bubble sort na placa com LCD e LEDs corretos, com `CLK_DIV_MAX` = 1.000.000 só para acelerar o teste; vídeo em https://youtu.be/CMRHJc9t1ts. Fibonacci (`fibonacci.asm`) correto na placa, sem gravação. O roteiro abaixo fica como referência.
+
 Tudo o que dá para provar em simulação já passou (ver [`CRITERIOS_DE_PRONTO.md`](CRITERIOS_DE_PRONTO.md)). Falta a dupla confirmar na Spartan-3E o que só a placa mostra: **o LCD** (novo desde o teste de 25/11) e os dois programas do professor rodando inteiros.
 
 Placa: Spartan-3E Starter Kit, `xc3s500e-4fg320`. Comandos: SW0 (chave da direita), 1 = reset, 0 = executa.

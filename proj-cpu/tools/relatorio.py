@@ -109,9 +109,7 @@ def utilizacao():
 def fotos():
     arqs = sorted(glob.glob(os.path.join(DOCS, 'fotos', '*.jp*g')) + glob.glob(os.path.join(DOCS, 'fotos', '*.png')))
     if not arqs:
-        return ('<div class="pendente"><strong>Pendente:</strong> fotos e/ou video da placa. Coloque as imagens em '
-                '<code>proj-cpu/docs/fotos/</code> (o nome do arquivo vira a legenda) e rode '
-                '<code>python3 tools/relatorio.py</code> de novo. Roteiro: <code>docs/TESTE_NA_PLACA.md</code>.</div>')
+        return ''  # sem fotos: o registro em video esta no texto da secao
     out = []
     for a in arqs:
         leg = os.path.splitext(os.path.basename(a))[0].replace('_', ' ')
@@ -274,7 +272,7 @@ def gerar():
   <div class="sub">CPU de 8 bits em FPGA (Spartan-3E)</div>
   <div class="nomes">Gabriel da Silva Marques Ferreira (2210442)<br>Danilo da Cruz Barbosa (2211700)</div>
   <div class="sub" style="margin-top:2em">Professor: Felipe Calliari</div>
-  <div class="sub">Rio de Janeiro, novembro de 2026</div>
+  <div class="sub">Rio de Janeiro, dezembro de 2026</div>
 </div>
 
 <div class="sumario"><h2>Sumário</h2><ol>
@@ -504,17 +502,30 @@ aqui para acompanhar a execução.</p>
 <code>programs/gen/bubble_sort.md</code>.</p>
 
 <h2 class="quebra">13. Teste na placa</h2>
-<p>O primeiro teste na placa (25/11/2026) validou o divisor de clock, o reset pela chave SW0, a CPU, a RAM e os
-LEDs com o programa <code>demo_flags.asm</code>: as flags acenderam na sequência da tabela 12.1. O LCD e os programas
-Fibonacci e bubble sort completos seguem o roteiro de <code>docs/TESTE_NA_PLACA.md</code>, com pontos de controle de tempo,
-texto e LEDs.</p>
+<p>O projeto foi gravado e executado na Spartan-3E Starter Kit em três etapas:</p>
+<table class="dados"><thead><tr><th>Teste</th><th>O que foi observado</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>Programa de flags (<code>demo_flags.asm</code>), 25/11/2026</td><td>Divisor de clock (2 s por instrução), reset
+pela chave SW0, CPU, RAM e LEDs: as flags acenderam na sequência da tabela 12.1.</td><td class="ok">Correto</td></tr>
+<tr><td>Bubble sort</td><td>Programa de ordenação executado com LCD e LEDs. Para encurtar a execução, o divisor de clock foi
+ajustado para 1.000.000 (generic <code>CLK_DIV_MAX</code>), cerca de dez vezes mais rápido que os 2 s por instrução do
+enunciado; o restante do projeto é o mesmo. Vetor ordenado e valores exibidos em MEM[255] corretos.</td><td class="ok">Correto,
+gravado em vídeo</td></tr>
+<tr><td>Fibonacci (<code>fibonacci.asm</code>)</td><td>Sequência 0, 1, 1, 2, ..., 233 na linha 2 do LCD e a instrução
+atual na linha 1, com as flags nos LEDs.</td><td class="ok">Correto (não gravado)</td></tr>
+</tbody></table>
+<p><strong>Vídeo do teste do bubble sort na placa</strong> (YouTube, não listado):
+<a href="https://youtu.be/CMRHJc9t1ts">https://youtu.be/CMRHJc9t1ts</a></p>
+<p>O roteiro usado, com os pontos de controle de tempo, texto do LCD e LEDs de cada programa, está em
+<code>docs/TESTE_NA_PLACA.md</code>. A versão entregue usa o divisor do enunciado (<code>CLK_DIV_MAX</code> = 9.999.999,
+2 s por instrução).</p>
 {fotos()}
 
 <h2>14. Conclusão</h2>
 <p>A CPU implementa as 32 instruções da ISA, os 41 códigos reservados como nop, as seis flags com as convenções do
 enunciado, a pilha, o reset por chave, o clock reduzido para 2 segundos por instrução, os LEDs e o LCD. O uso de um
 modelo de referência independente permitiu comparar a CPU instrução a instrução em mais de dez mil instruções,
-incluindo programas aleatórios, e os testes de mutação mostraram que os testbenches de fato detectam erros. O
+incluindo programas aleatórios, e os testes de mutação mostraram que os testbenches de fato detectam erros. Na
+placa, o bubble sort e o Fibonacci rodaram corretamente, com LCD e LEDs, confirmando o que a simulação previa. O
 cuidado com a RAM síncrona (endereço em um estado, dado no seguinte), com a passagem dos sinais do clock lento
 para o clock do LCD e com os tempos mínimos do display foi o ponto mais delicado do projeto.</p>
 

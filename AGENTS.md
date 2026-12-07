@@ -34,19 +34,19 @@ Os projetos em `refs/` **não** são fonte de verdade (ver "Referências").
 
 Tudo que for criado fica dentro de `proj-cpu/`, para a pasta ser arquivada sozinha na entrega.
 
-## Estado verificado em 27/11/2026
+## Estado verificado em 07/12/2026
 
 | Item | Situação |
 | --- | --- |
 | CPU, ALU, RAM, divisor, LEDs | Prontos. Testados na placa em 25/11 (`demo_flags`) |
-| LCD | Pronto em simulação (`tb_lcd_texto`, `tb_lcd`, `tb_main`). **Falta ver na placa** |
+| LCD | Pronto; funcionou na placa (bubble sort e Fibonacci) |
 | ISA | `tb_cpu_programas`: 34 programas, 12.247 instruções idênticas ao modelo de referência, incluindo 41 reservados e os 9 desvios nos dois sentidos |
-| Fibonacci + bubble sort | Juntos executam as 32 instruções. Passam em simulação; **falta a placa** |
+| Fibonacci + bubble sort | Juntos executam as 32 instruções. Passam em simulação e rodaram na placa; bubble sort em vídeo: https://youtu.be/CMRHJc9t1ts |
 | Síntese/implementação | 0 erros, timing atendido, cerca de 51% dos slices, 3 BRAMs (texto do LCD). `ise/cpu8.xise` gera o `.bit` pelo fluxo do ISE |
-| Relatório | `docs/relatorio.pdf` (23 páginas); **faltam fotos/vídeo** |
+| Relatório | `docs/relatorio.pdf`, com os testes na placa e o vídeo |
 | ZIP | `tools/empacotar.sh`; testado a partir da cópia extraída |
 
-O que falta é da dupla: rodar [`proj-cpu/docs/TESTE_NA_PLACA.md`](proj-cpu/docs/TESTE_NA_PLACA.md), pôr as fotos em `proj-cpu/docs/fotos/`, regenerar o relatório e o ZIP e entregar.
+Falta só a entrega no Moodle (feita pela dupla).
 
 ### Correções ao ROADMAP original
 
@@ -118,7 +118,7 @@ Fibonacci (`programs/fibonacci.asm`, 470 instruções, cerca de 16 min na placa)
 - Se o ROADMAP divergir do enunciado ou do estado real, apontar e propor a correção nele.
 - Ao concluir, marcar `[x]` com o arquivo e **onde foi verificado** (ISim, XST/PAR ou placa). Item que depende da placa só é marcado com confirmação de uma pessoa.
 
-Em 27/11 restam só os itens da placa e das fotos (seções 4 e 6).
+Em 07/12 todos os itens do ROADMAP estão concluídos.
 
 ## Comandos
 

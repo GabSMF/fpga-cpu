@@ -1,5 +1,5 @@
 Projeto ISE 14.7 da CPU de 8 bits (ENG4448) - Spartan-3E Starter Kit, xc3s500e-4fg320
-Gerado por proj-cpu/tools/exportar_ise.sh em 27/11/2026. Nao edite estes arquivos:
+Gerado por proj-cpu/tools/exportar_ise.sh em 07/12/2026. Nao edite estes arquivos:
 os originais ficam em proj-cpu/rtl, tb e constraints.
 
 Programa na RAM (RAM_8x256.vhd): fibonacci

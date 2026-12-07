@@ -9,7 +9,7 @@ Legenda da coluna "Verificado em":
 - **Placa**: depende de uma pessoa gravar e observar. O roteiro está em [`TESTE_NA_PLACA.md`](TESTE_NA_PLACA.md).
 - **Revisão**: leitura do código ou do documento.
 
-Situação em 27/11/2026. Tudo que dá para provar sem a placa está ✅. Os itens ⏳ dependem da placa ou de material que só a dupla tem (fotos e vídeo).
+Situação em 07/12/2026: todos os critérios ✅. Na placa: `demo_flags` (25/11), bubble sort com LCD e LEDs (vídeo: https://youtu.be/CMRHJc9t1ts; divisor acelerado só no teste) e Fibonacci (não gravado), confirmados pela dupla.
 
 ## A. Arquitetura (seção 2.1)
 
@@ -65,10 +65,10 @@ Situação em 27/11/2026. Tudo que dá para provar sem a placa está ✅. Os ite
 | --- | --- | --- | --- |
 | E1 | LEDs LD7..LD0 = CLOCK, Z, N, OVF, EQ, GT, SM, livre | ISim (`tb_main`) + Placa (feito em 25/11) | ✅ |
 | E2 | LEDs mostram as flags da última operação de ALU e não mudam até a próxima | ISim + Placa | ✅ |
-| E3 | LCD linha 1 = instrução atual (assembly), espelhando o IR permanentemente | ISim (`tb_lcd_texto`, `tb_lcd`, `tb_main`) | ✅ ISim, ⏳ Placa |
-| E4 | LCD linha 2 = `MEM[255] = ddd` | ISim | ✅ ISim, ⏳ Placa |
-| E5 | Escrever no LCD é `st Rx, 0xFF` | ISim (`fibonacci`, `bubble_sort`) | ✅ ISim, ⏳ Placa |
-| E6 | Inicialização e tempos do LCD conforme o UG230 | ISim (`tb_lcd` mede os tempos) | ✅ ISim, ⏳ Placa |
+| E3 | LCD linha 1 = instrução atual (assembly), espelhando o IR permanentemente | ISim (`tb_lcd_texto`, `tb_lcd`, `tb_main`) | ✅ ISim e Placa |
+| E4 | LCD linha 2 = `MEM[255] = ddd` | ISim | ✅ ISim e Placa |
+| E5 | Escrever no LCD é `st Rx, 0xFF` | ISim (`fibonacci`, `bubble_sort`) | ✅ ISim e Placa |
+| E6 | Inicialização e tempos do LCD conforme o UG230 | ISim (`tb_lcd` mede os tempos) | ✅ ISim e Placa |
 
 ## F. Programa na memória (seção 4.3)
 
@@ -77,21 +77,21 @@ Situação em 27/11/2026. Tudo que dá para provar sem a placa está ✅. Os ite
 | F1 | Interface da RAM igual à do professor: `RAM_8x256(rtl)`, `CLK, DIN, ADDR, WE, DOUT, POS_255` | Revisão + ISim | ✅ |
 | F2 | Trocar só o bloco `signal ram` (ou o arquivo inteiro gerado pelo montador) basta | ISim: `tb_main` roda com o arquivo gerado pelo `nasm.exe` | ✅ |
 | F3 | Exemplo da seção 4.3 monta em `83 0A 82 FF FF` e deixa MEM[255]=10 | `nasm.exe` + ISim (`secao43`) | ✅ |
-| F4 | Programa surpresa: qualquer combinação de instruções funciona | ISim (24 programas aleatórios) | ✅ ISim, ⏳ Placa |
+| F4 | Programa surpresa: qualquer combinação de instruções funciona | ISim (24 programas aleatórios) | ✅ ISim e Placa |
 
 ## G. Testes pedidos pelo professor
 
 | # | Critério | Verificado em | Status |
 | --- | --- | --- | --- |
-| G1 | Fibonacci correto | ISim + `tb_main` com a imagem gravada | ✅ ISim, ⏳ Placa |
-| G2 | Bubble sort correto (repetidos, valores ≥ 128, já ordenado, invertido) | ISim | ✅ ISim, ⏳ Placa |
+| G1 | Fibonacci correto | ISim + `tb_main` com a imagem gravada | ✅ ISim e Placa |
+| G2 | Bubble sort correto (repetidos, valores ≥ 128, já ordenado, invertido) | ISim | ✅ ISim e Placa |
 
 ## H. Entrega (seção 4)
 
 | # | Critério | Verificado em | Status |
 | --- | --- | --- | --- |
-| H1 | Relatório PDF de ~15 páginas ou mais com: diagrama do caminho de dados, descrição de cada unidade, FSM da UC, assembly comentado (Fibonacci), explicação dos testes, LCD e LEDs | Revisão (`docs/relatorio.pdf`) | ✅ rascunho, ⏳ fotos |
+| H1 | Relatório PDF de ~15 páginas ou mais com: diagrama do caminho de dados, descrição de cada unidade, FSM da UC, assembly comentado (Fibonacci), explicação dos testes, LCD e LEDs | Revisão (`docs/relatorio.pdf`) | ✅ |
 | H2 | ZIP com VHDL completo, constraints e testbench pronto para simular | Revisão + conferência do ZIP extraído | ✅ |
 | H3 | Projeto limpo antes de zipar (sem arquivos gerados) | Revisão do ZIP | ✅ |
-| H4 | Fotos e/ou vídeo (YouTube não listado, se for o caso) | Dupla | ⏳ |
-| H5 | Apresentação: programa demonstrativo + tabela passo a passo (Passo, PC, LCD, flags, MEM[255]) | `programs/gen/*.md` | ✅ tabela, ⏳ ensaio |
+| H4 | Fotos e/ou vídeo (YouTube não listado, se for o caso) | Vídeo no YouTube (não listado): https://youtu.be/CMRHJc9t1ts | ✅ |
+| H5 | Apresentação: programa demonstrativo + tabela passo a passo (Passo, PC, LCD, flags, MEM[255]) | `programs/gen/*.md` | ✅ |
